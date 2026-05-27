@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Reader</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.5/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+</head>
+<body>
+
+    <div style="margin-bottom: 10px;">
+        <a href="index.html">Back to Library</a> 
+        <a id="back-to-info" href="#">Back to Book Info</a>
+    </div>
+
+    <hr>
+
+    <button id="prev">Previous Page</button>
+    <button id="next">Next Page</button>
+
+    <div id="area" style="height: 500px; border: 1px solid black;"></div>
+
+    <script>
+        // 1. Get the name from the URL
+        const fileName = new URLSearchParams(window.location.search).get('file');
+
+        // 2. Point to the file in your folder
+        const myBook = ePub("books/" + fileName);
+        
+        // 3. "Render" (Draw) the book into the "area" div
+        const rendition = myBook.renderTo("area", { width: "100%", height: "100%" });
+
+        // 4. Show the book
+        rendition.display();
+
+        // 5. Make the buttons work
+        document.getElementById("next").onclick = () => rendition.next();
+        document.getElementById("prev").onclick = () => rendition.prev();
+
+        // 6. The Chapter List Logic
+        myBook.loaded.navigation.then(nav => {
+            const selector = document.createElement("select");
+            
+            nav.toc.forEach(chapter => {
+                const opt = document.createElement("option");
+                opt.textContent = chapter.label;
+                opt.value = chapter.href;
+                selector.appendChild(opt);
+            });
+
+            document.body.prepend(selector); // Put dropdown at the top
+
+            selector.onchange = () => rendition.display(selector.value);
+        });
+    </script>
+
+</body>
+</html>

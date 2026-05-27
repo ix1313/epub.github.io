@@ -1,0 +1,22 @@
+{
+  "books": [
+    {
+      "title": "The Maze Runner",
+      "author": "James Dashner",
+      "description": "Thomas wakes up in a lift, remembering nothing but his name. He is welcomed into the Glade, a large open expanse surrounded by stone walls.",
+      "filename": "1_-_The_Maze_Runner_-_James_Dashner.epub"
+    },
+    {
+      "title": "The Scorch Trials",
+      "author": "James Dashner",
+      "description": "The Gladers have escaped the Maze, but now they face an even more treacherous challenge on the open roads of a devastated planet.",
+      "filename": "2_-_The_Scorch_Trials_-_James_Dashner.epub"
+    },
+    {
+      "title": "The Death Cure",
+      "author": "James Dashner",
+      "description": "The end is at hand. WICKED has taken everything from Thomas: his life, his memories, and now his only friends.",
+      "filename": "3_-_The_Death_Cure_-_James_Dashner.epub"
+    }
+  ]
+}
